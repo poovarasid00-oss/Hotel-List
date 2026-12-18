@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS hotel_booking_db;
+USE hotel_booking_db;
+
+CREATE TABLE IF NOT EXISTS hotels (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    image VARCHAR(255) NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    description TEXT NOT NULL,
+    latitude DECIMAL(10,7) NOT NULL,
+    longitude DECIMAL(10,7) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    category VARCHAR(60) NOT NULL DEFAULT 'Budget Hotels',
+    location VARCHAR(100) NOT NULL DEFAULT 'Chennai',
+    rating DECIMAL(2,1) NOT NULL DEFAULT 4.0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+USE hotel_booking_db;
+
+ALTER TABLE hotels ADD COLUMN category VARCHAR(60) NOT NULL DEFAULT 'Budget Hotels';
+ALTER TABLE hotels ADD COLUMN location VARCHAR(100) NOT NULL DEFAULT 'Chennai';
+ALTER TABLE hotels ADD COLUMN rating DECIMAL(2,1) NOT NULL DEFAULT 4.0;
+
+USE hotel_booking_db;
+
+DESCRIBE hotels;
+
+
